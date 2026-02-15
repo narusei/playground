@@ -1,0 +1,6 @@
+{"ts":"2026-01-01T00:00:00Z","sensor_id":"sensor-a","temperature_c":21.5,"humidity_pct":44.2}
+{"ts":"2026-01-01T00:01:00Z","sensor_id":"sensor-a","temperature_c":21.7,"humidity_pct":44.0}
+{"ts":"2026-01-01T00:02:00Z","sensor_id":"sensor-b","temperature_c":20.9,"humidity_pct":46.1}
+{"ts":"2026-01-01T00:03:00Z","sensor_id":"sensor-c","temperature_c":22.1,"humidity_pct":43.5}
+{"ts":"2026-01-01T00:04:00Z","sensor_id":"sensor-b","temperature_c":21.0,"humidity_pct":45.9}
+{"ts":"2026-01-01T00:05:00Z","sensor_id":"sensor-c","temperature_c":22.3,"humidity_pct":43.2}

@@ -1,0 +1,40 @@
+{
+  "id": null,
+  "uid": "sample-overview",
+  "title": "Sample Overview",
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 2,
+  "refresh": "30s",
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Trino Connectivity Check",
+      "type": "table",
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino-local"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": 1,
+          "rawSQL": "SELECT from_iso8601_timestamp(ts) AS ts, sensor_id, CAST(temperature_c AS double) AS temperature_c, CAST(humidity_pct AS double) AS humidity_pct FROM hive.default.iot_sensor_csv ORDER BY ts DESC LIMIT 200"
+        }
+      ],
+      "options": {
+        "showHeader": true
+      }
+    }
+  ]
+}

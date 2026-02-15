@@ -1,0 +1,40 @@
+{
+  "id": null,
+  "uid": "sample-overview",
+  "title": "Sample Overview",
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 3,
+  "refresh": "30s",
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "PostgreSQL Connectivity Check",
+      "type": "table",
+      "datasource": {
+        "type": "postgres",
+        "uid": "postgres-local"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT created_at, metric_name, metric_value FROM sample_metrics ORDER BY created_at DESC LIMIT 200"
+        }
+      ],
+      "options": {
+        "showHeader": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "id": null,
+  "uid": "sample-overview",
+  "title": "Sample Overview",
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 3,
+  "refresh": "30s",
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Trino / CSV (IoT Sensor)",
+      "type": "table",
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino-local"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": 1,
+          "rawSQL": "SELECT from_iso8601_timestamp(ts) AS ts, sensor_id, CAST(temperature_c AS double) AS temperature_c, CAST(humidity_pct AS double) AS humidity_pct FROM hive.default.iot_sensor_csv ORDER BY ts DESC LIMIT 200"
+        }
+      ],
+      "options": {
+        "showHeader": true
+      }
+    },
+    {
+      "id": 2,
+      "title": "Trino / JSON (IoT Sensor)",
+      "type": "table",
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino-local"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": 1,
+          "rawSQL": "SELECT from_iso8601_timestamp(ts) AS ts, sensor_id, temperature_c, humidity_pct FROM hive.default.iot_sensor_json ORDER BY ts DESC LIMIT 20"
+        }
+      ],
+      "options": {
+        "showHeader": true
+      }
+    },
+    {
+      "id": 3,
+      "title": "Trino / Parquet (IoT Sensor)",
+      "type": "table",
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino-local"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": 1,
+          "rawSQL": "SELECT ts, sensor_id, temperature_c, humidity_pct FROM hive.default.iot_sensor_parquet ORDER BY ts DESC LIMIT 20"
+        }
+      ],
+      "options": {
+        "showHeader": true
+      }
+    }
+  ]
+}
